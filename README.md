@@ -1,36 +1,154 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# AdFit AI – Ad-to-Landing Page Fit Analyzer
 
-First, run the development server:
+## Overview
+
+AdFit AI is an LLM-powered tool that analyzes whether a landing page matches the promise made in an advertisement. Users can paste an ad copy and a landing page URL to receive an AI-generated CRO (Conversion Rate Optimization) report highlighting alignment, mismatches, and actionable recommendations.
+
+This project was built using **Next.js**, **Google Gemini**, and **Jina AI Reader**.
+
+---
+
+## Features
+
+* Analyze the match between ad copy and landing page content
+* Extract real landing page content using Jina AI Reader
+* AI-powered CRO analysis using Google Gemini
+* Match score (0–100)
+* Persona match analysis
+* Offer match analysis
+* Trust signal evaluation
+* Actionable optimization recommendations
+* Responsive UI built with Tailwind CSS
+
+---
+
+## Tech Stack
+
+* **Frontend:** Next.js 16, React, TypeScript
+* **Styling:** Tailwind CSS
+* **AI Model:** Google Gemini
+* **Web Content Extraction:** Jina AI Reader
+* **Deployment:** Vercel
+
+---
+
+## How It Works
+
+1. User enters an advertisement copy.
+2. User provides a landing page URL.
+3. The application retrieves the landing page content using Jina AI Reader.
+4. The ad copy and landing page content are sent to Google Gemini.
+5. Gemini evaluates:
+
+   * Persona Match
+   * Offer Match
+   * Trust Signals
+   * Overall Match Score
+6. The structured analysis is displayed in an easy-to-read report.
+
+---
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/joshikhushboo/ad-fit-analyzer.git
+```
+
+Navigate into the project:
+
+```bash
+cd ad-fit-analyzer
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env.local` file:
+
+```env
+GEMINI_API_KEY=YOUR_GEMINI_API_KEY
+```
+
+Run the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Visit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+---
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable       | Description           |
+| -------------- | --------------------- |
+| GEMINI_API_KEY | Google Gemini API Key |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+app/
+ ├── api/
+ │    └── analyze/
+ ├── page.tsx
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+components/
+ ├── AnalysisForm.tsx
+ ├── Navbar.tsx
+ ├── Footer.tsx
+ └── ResultCard.tsx
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+lib/
+ └── fetchPage.ts
+```
+
+---
+
+## Future Improvements
+
+* Support image-based advertisements
+* Landing page screenshot comparison
+* Competitor analysis
+* PDF report generation
+* Multi-language support
+* Historical analysis dashboard
+* Improved scoring consistency with weighted evaluation
+
+---
+
+## Design Decisions
+
+* Used **Jina AI Reader** instead of direct HTML scraping to simplify content extraction and improve reliability across websites.
+* Structured Gemini responses as JSON to ensure predictable rendering in the UI.
+* Focused on a clean and intuitive user experience with concise AI-generated insights.
+
+---
+
+## Live Demo
+
+**Vercel:** *https://ad-fit-analyzer-self.vercel.app/*
+
+## GitHub Repository
+
+https://github.com/joshikhushboo/ad-fit-analyzer
+
+---
+
+## Author
+
+**Khushboo Joshi**
+
+Computer Science Engineer | Frontend Developer | AI Enthusiast
